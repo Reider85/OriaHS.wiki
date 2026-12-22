@@ -1,137 +1,137 @@
-- [[Home|OriaHS: Complete Guide]]
-  - [[1-What-OriaHS-is|1. What OriaHS is]]
-    - [[1.1-Core-guarantees-and-boundaries|1.1 Core guarantees and boundaries]]
-  - [[2-Ways-to-use-OriaHS|2. Ways to use OriaHS]]
-    - [[2.1-As-an-HTTP-service|2.1 As an HTTP service]]
-    - [[2.2-As-a-set-of-background-processes-and-jobs|2.2 As a set of background processes and jobs]]
-    - [[2.3-From-Python-code-inside-this-repository|2.3 From Python code inside this repository]]
-    - [[2.4-In-different-operating-modes|2.4 In different operating modes]]
-  - [[3-Architecture-and-request-lifecycle|3. Architecture and request lifecycle]]
-    - [[3.1-Write-path-indexing-and-synchronization|3.1 Write path: indexing and synchronization]]
-    - [[3.2-Read-path-search|3.2 Read path: search]]
-  - [[4-Quick-start|4. Quick start]]
-    - [[4.1-Prerequisites|4.1 Prerequisites]]
-    - [[4.2-Start-the-full-stack|4.2 Start the full stack]]
-    - [[4.3-Run-the-API-locally-with-hot-reload|4.3 Run the API locally with hot reload]]
-    - [[4.4-First-document-and-first-search|4.4 First document and first search]]
-    - [[4.5-Stop-and-reset|4.5 Stop and reset]]
-    - [[4.6-Ports-and-services|4.6 Ports and services]]
-    - [[4.7-Compose-profiles|4.7 Compose profiles]]
-  - [[5-Configuration-model|5. Configuration model]]
-    - [[5.1-Precedence-and-loading|5.1 Precedence and loading]]
-    - [[5.2-Configuration-groups|5.2 Configuration groups]]
-    - [[5.3-Feature-flags|5.3 Feature flags]]
-    - [[5.4-Qdrant-collection-configuration|5.4 Qdrant collection configuration]]
-  - [[6-Using-the-API-complete-scenario-guide|6. Using the API: complete scenario guide]]
-    - [[6.1-Index-a-new-document|6.1 Index a new document]]
-    - [[6.2-Poll-index-synchronization-status|6.2 Poll index synchronization status]]
-    - [[6.3-Update-and-delete-documents|6.3 Update and delete documents]]
-    - [[6.4-Search-request-and-response|6.4 Search request and response]]
-    - [[6.5-Report-a-click|6.5 Report a click]]
-    - [[6.6-Users-and-GDPR-endpoints|6.6 Users and GDPR endpoints]]
-    - [[6.7-50-demo-scenarios-with-Python-examples|6.7 50 demo scenarios with Python examples]]
-      - [[6.7.1-Group-1-basic|Group 1: basic (scenarios 1–10)]]
-        - [[6.7.1.1-RU-tochnyy-termin|1. RU точный термин]]
-        - [[6.7.1.2-EN-tochnyy-termin|2. EN точный термин]]
-        - [[6.7.1.3-smeshannyy-RU-EN|3. смешанный RU/EN]]
-        - [[6.7.1.4-semanticheskiy-parafraz|4. семантический парафраз]]
-        - [[6.7.1.5-opechatka-pg-trgm|5. опечатка (pg_trgm)]]
-        - [[6.7.1.6-odno-slovo|6. одно слово]]
-        - [[6.7.1.7-dlinnyy-zapros-adaptive-K|7. длинный запрос (adaptive K)]]
-        - [[6.7.1.8-tsifry-i-versiya|8. цифры и версия]]
-        - [[6.7.1.9-kirillitsa-latinitsa|9. кириллица + латиница]]
-        - [[6.7.1.10-zapros-bez-rezultatov|10. запрос без результатов]]
-      - [[6.7.2-Group-2-fusion|Group 2: fusion (scenarios 11–18)]]
-        - [[6.7.2.11-RRF-po-umolchaniyu|11. RRF по умолчанию]]
-        - [[6.7.2.12-weighted-alpha-0-0|12. weighted alpha=0.0]]
-        - [[6.7.2.13-weighted-alpha-0-3|13. weighted alpha=0.3]]
-        - [[6.7.2.14-weighted-alpha-0-5|14. weighted alpha=0.5]]
-        - [[6.7.2.15-weighted-alpha-1-0|15. weighted alpha=1.0]]
-        - [[6.7.2.16-top-k-1|16. top_k=1]]
-        - [[6.7.2.17-top-k-5|17. top_k=5]]
-        - [[6.7.2.18-top-k-50|18. top_k=50]]
-      - [[6.7.3-Group-3-filters|Group 3: filters (scenarios 19–26)]]
-        - [[6.7.3.19-language-ru|19. language=ru]]
-        - [[6.7.3.20-language-en|20. language=en]]
-        - [[6.7.3.21-tags-any-guide|21. tags_any=[guide]]]
-        - [[6.7.3.22-tags-any-news-tech|22. tags_any=[news, tech]]]
-        - [[6.7.3.23-attributes-category-AI|23. attributes.category=AI]]
-        - [[6.7.3.24-created-after|24. created_after]]
-        - [[6.7.3.25-kombinirovannyy-filtr|25. комбинированный фильтр]]
-        - [[6.7.3.26-filtr-bez-sovpadeniy|26. фильтр без совпадений]]
-      - [[6.7.4-Group-4-rerank|Group 4: rerank (scenarios 27–33)]]
-        - [[6.7.4.27-rerank-explain|27. rerank + explain]]
-        - [[6.7.4.28-rerank-weighted-explain|28. rerank + weighted + explain]]
-        - [[6.7.4.29-rerank-top-k-5-explain|29. rerank + top_k=5 + explain]]
-        - [[6.7.4.30-rerank-timeout-ms-50|30. rerank + timeout_ms=50]]
-        - [[6.7.4.31-rerank-timeout-ms-2000|31. rerank + timeout_ms=2000]]
-        - [[6.7.4.32-rerank-weighted-alpha-0-8|32. rerank + weighted alpha=0.8]]
-        - [[6.7.4.33-rerank-user-id-A-B|33. rerank + user_id (A/B)]]
-      - [[6.7.5-Group-5-facets|Group 5: facets (scenarios 34–38)]]
-        - [[6.7.5.34-facets-tags|34. facets=[tags]]]
-        - [[6.7.5.35-facets-attributes-category|35. facets=[attributes.category]]]
-        - [[6.7.5.36-facets-tags-attributes-category|36. facets=[tags, attributes.category]]]
-        - [[6.7.5.37-facet-top-n-3|37. facet_top_n=3]]
-        - [[6.7.5.38-facets-filtr|38. facets + фильтр]]
-      - [[6.7.6-Group-6-personalization|Group 6: personalization (scenarios 39–44)]]
-        - [[6.7.6.39-personalize-kholodnyy-start|39. personalize, холодный старт]]
-        - [[6.7.6.40-personalize-posle-klikov|40. personalize, после кликов]]
-        - [[6.7.6.41-context-device-mobile|41. context.device=mobile]]
-        - [[6.7.6.42-context-time-of-day-evening|42. context.time_of_day=evening]]
-        - [[6.7.6.43-context-session-id|43. context.session_id]]
-        - [[6.7.6.44-personalize-context-diversify|44. personalize + context + diversify]]
-      - [[6.7.7-Group-7-diversify|Group 7: diversify (scenarios 45–48)]]
-        - [[6.7.7.45-diversify-lambda-po-umolchaniyu|45. diversify lambda по умолчанию]]
-        - [[6.7.7.46-diversify-lambda-0-2|46. diversify lambda=0.2]]
-        - [[6.7.7.47-diversify-lambda-0-9|47. diversify lambda=0.9]]
-        - [[6.7.7.48-diversify-rerank-explain|48. diversify + rerank + explain]]
-      - [[6.7.8-Group-8-ab|Group 8: ab (scenario 49)]]
-        - [[6.7.8.49-experiment-id-A-B|49. experiment_id A/B]]
-      - [[6.7.9-Group-9-combo|Group 9: combo (scenario 50)]]
-        - [[6.7.9.50-vsyo-srazu|50. всё сразу]]
-  - [[7-Search-features-in-detail|7. Search features in detail]]
-    - [[7.1-Lexical-channel|7.1 Lexical channel]]
-    - [[7.2-Vector-channel|7.2 Vector channel]]
-    - [[7.3-Fusion-strategies|7.3 Fusion strategies]]
-    - [[7.4-Reranking-and-circuit-breaker|7.4 Reranking and circuit breaker]]
-    - [[7.5-Speculative-reranking|7.5 Speculative reranking]]
-    - [[7.6-Filters-and-push-down|7.6 Filters and push-down]]
-    - [[7.7-Facets|7.7 Facets]]
-    - [[7.8-Adaptive-K|7.8 Adaptive K]]
-    - [[7.9-Deadlines-partial-results-and-degraded-mode|7.9 Deadlines, partial results, and degraded mode]]
-    - [[7.10-Search-event-logging|7.10 Search event logging]]
-  - [[8-Personalization-experiments-and-diversification|8. Personalization, experiments, and diversification]]
-    - [[8.1-Personalization|8.1 Personalization]]
-    - [[8.2-A-B-testing|8.2 A/B testing]]
-    - [[8.3-Shadow-traffic|8.3 Shadow traffic]]
-    - [[8.4-MMR-diversification|8.4 MMR diversification]]
-  - [[9-Data-quality-offline-evaluation|9. Data quality: offline evaluation]]
-    - [[9.1-Workflow|9.1 Workflow]]
-    - [[9.2-Reproducibility-notes|9.2 Reproducibility notes]]
-  - [[10-Embedding-model-migrations|10. Embedding-model migrations]]
-    - [[10.1-Lifecycle|10.1 Lifecycle]]
-    - [[10.2-Commands|10.2 Commands]]
-    - [[10.3-Migration-settings-overview|10.3 Migration settings overview]]
-  - [[11-Operations-and-observability|11. Operations and observability]]
-    - [[11.1-Health-endpoints|11.1 Health endpoints]]
-    - [[11.2-Metrics-and-dashboards|11.2 Metrics and dashboards]]
-    - [[11.3-Tracing-and-logs|11.3 Tracing and logs]]
-    - [[11.4-Background-workers|11.4 Background workers]]
-    - [[11.5-Chaos-engineering|11.5 Chaos engineering]]
-    - [[11.6-Search-event-lifecycle|11.6 Search-event lifecycle]]
-  - [[12-Deployment-recipes|12. Deployment recipes]]
-    - [[12.1-Development-stack-default|12.1 Development stack (default)]]
-    - [[12.2-Full-GPU-enabled-stack|12.2 Full GPU-enabled stack]]
-    - [[12.3-Lexical-only-emergency-mode|12.3 Lexical-only emergency mode]]
-    - [[12.4-Rerank-kill-switch|12.4 Rerank kill switch]]
-    - [[12.5-Quality-experiment-stack|12.5 Quality experiment stack]]
-    - [[12.6-Hermetic-no-download-mode|12.6 Hermetic / no-download mode]]
-    - [[12.7-Observability-focused-profile|12.7 Observability-focused profile]]
-  - [[13-Troubleshooting-and-failure-modes|13. Troubleshooting and failure modes]]
-  - [[14-Development-testing-and-project-layout|14. Development, testing, and project layout]]
-    - [[14.1-Commands|14.1 Commands]]
-    - [[14.2-Test-categories|14.2 Test categories]]
-    - [[14.3-Project-layout|14.3 Project layout]]
-    - [[14.4-Conventions|14.4 Conventions]]
-  - [[15-Known-boundaries-and-current-limitations|15. Known boundaries and current limitations]]
-  - [[16-Related-documentation|16. Related documentation]]
+- [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
+  - [1. What OriaHS is](https://github.com/Reider85/OriaHS/wiki/1-What-OriaHS-is)
+    - [1.1 Core guarantees and boundaries](https://github.com/Reider85/OriaHS/wiki/1.1-Core-guarantees-and-boundaries)
+  - [2. Ways to use OriaHS](https://github.com/Reider85/OriaHS/wiki/2-Ways-to-use-OriaHS)
+    - [2.1 As an HTTP service](https://github.com/Reider85/OriaHS/wiki/2.1-As-an-HTTP-service)
+    - [2.2 As a set of background processes and jobs](https://github.com/Reider85/OriaHS/wiki/2.2-As-a-set-of-background-processes-and-jobs)
+    - [2.3 From Python code inside this repository](https://github.com/Reider85/OriaHS/wiki/2.3-From-Python-code-inside-this-repository)
+    - [2.4 In different operating modes](https://github.com/Reider85/OriaHS/wiki/2.4-In-different-operating-modes)
+  - [3. Architecture and request lifecycle](https://github.com/Reider85/OriaHS/wiki/3-Architecture-and-request-lifecycle)
+    - [3.1 Write path: indexing and synchronization](https://github.com/Reider85/OriaHS/wiki/3.1-Write-path-indexing-and-synchronization)
+    - [3.2 Read path: search](https://github.com/Reider85/OriaHS/wiki/3.2-Read-path-search)
+  - [4. Quick start](https://github.com/Reider85/OriaHS/wiki/4-Quick-start)
+    - [4.1 Prerequisites](https://github.com/Reider85/OriaHS/wiki/4.1-Prerequisites)
+    - [4.2 Start the full stack](https://github.com/Reider85/OriaHS/wiki/4.2-Start-the-full-stack)
+    - [4.3 Run the API locally with hot reload](https://github.com/Reider85/OriaHS/wiki/4.3-Run-the-API-locally-with-hot-reload)
+    - [4.4 First document and first search](https://github.com/Reider85/OriaHS/wiki/4.4-First-document-and-first-search)
+    - [4.5 Stop and reset](https://github.com/Reider85/OriaHS/wiki/4.5-Stop-and-reset)
+    - [4.6 Ports and services](https://github.com/Reider85/OriaHS/wiki/4.6-Ports-and-services)
+    - [4.7 Compose profiles](https://github.com/Reider85/OriaHS/wiki/4.7-Compose-profiles)
+  - [5. Configuration model](https://github.com/Reider85/OriaHS/wiki/5-Configuration-model)
+    - [5.1 Precedence and loading](https://github.com/Reider85/OriaHS/wiki/5.1-Precedence-and-loading)
+    - [5.2 Configuration groups](https://github.com/Reider85/OriaHS/wiki/5.2-Configuration-groups)
+    - [5.3 Feature flags](https://github.com/Reider85/OriaHS/wiki/5.3-Feature-flags)
+    - [5.4 Qdrant collection configuration](https://github.com/Reider85/OriaHS/wiki/5.4-Qdrant-collection-configuration)
+  - [6. Using the API: complete scenario guide](https://github.com/Reider85/OriaHS/wiki/6-Using-the-API-complete-scenario-guide)
+    - [6.1 Index a new document](https://github.com/Reider85/OriaHS/wiki/6.1-Index-a-new-document)
+    - [6.2 Poll index synchronization status](https://github.com/Reider85/OriaHS/wiki/6.2-Poll-index-synchronization-status)
+    - [6.3 Update and delete documents](https://github.com/Reider85/OriaHS/wiki/6.3-Update-and-delete-documents)
+    - [6.4 Search request and response](https://github.com/Reider85/OriaHS/wiki/6.4-Search-request-and-response)
+    - [6.5 Report a click](https://github.com/Reider85/OriaHS/wiki/6.5-Report-a-click)
+    - [6.6 Users and GDPR endpoints](https://github.com/Reider85/OriaHS/wiki/6.6-Users-and-GDPR-endpoints)
+    - [6.7 50 demo scenarios with Python examples](https://github.com/Reider85/OriaHS/wiki/6.7-50-demo-scenarios-with-Python-examples)
+      - [Group 1: basic (scenarios 1–10)](https://github.com/Reider85/OriaHS/wiki/6.7.1-Group-1-basic)
+        - [1. RU точный термин](https://github.com/Reider85/OriaHS/wiki/6.7.1.1-RU-tochnyy-termin)
+        - [2. EN точный термин](https://github.com/Reider85/OriaHS/wiki/6.7.1.2-EN-tochnyy-termin)
+        - [3. смешанный RU/EN](https://github.com/Reider85/OriaHS/wiki/6.7.1.3-smeshannyy-RU-EN)
+        - [4. семантический парафраз](https://github.com/Reider85/OriaHS/wiki/6.7.1.4-semanticheskiy-parafraz)
+        - [5. опечатка (pg_trgm)](https://github.com/Reider85/OriaHS/wiki/6.7.1.5-opechatka-pg-trgm)
+        - [6. одно слово](https://github.com/Reider85/OriaHS/wiki/6.7.1.6-odno-slovo)
+        - [7. длинный запрос (adaptive K)](https://github.com/Reider85/OriaHS/wiki/6.7.1.7-dlinnyy-zapros-adaptive-K)
+        - [8. цифры и версия](https://github.com/Reider85/OriaHS/wiki/6.7.1.8-tsifry-i-versiya)
+        - [9. кириллица + латиница](https://github.com/Reider85/OriaHS/wiki/6.7.1.9-kirillitsa-latinitsa)
+        - [10. запрос без результатов](https://github.com/Reider85/OriaHS/wiki/6.7.1.10-zapros-bez-rezultatov)
+      - [Group 2: fusion (scenarios 11–18)](https://github.com/Reider85/OriaHS/wiki/6.7.2-Group-2-fusion)
+        - [11. RRF по умолчанию](https://github.com/Reider85/OriaHS/wiki/6.7.2.11-RRF-po-umolchaniyu)
+        - [12. weighted alpha=0.0](https://github.com/Reider85/OriaHS/wiki/6.7.2.12-weighted-alpha-0-0)
+        - [13. weighted alpha=0.3](https://github.com/Reider85/OriaHS/wiki/6.7.2.13-weighted-alpha-0-3)
+        - [14. weighted alpha=0.5](https://github.com/Reider85/OriaHS/wiki/6.7.2.14-weighted-alpha-0-5)
+        - [15. weighted alpha=1.0](https://github.com/Reider85/OriaHS/wiki/6.7.2.15-weighted-alpha-1-0)
+        - [16. top_k=1](https://github.com/Reider85/OriaHS/wiki/6.7.2.16-top-k-1)
+        - [17. top_k=5](https://github.com/Reider85/OriaHS/wiki/6.7.2.17-top-k-5)
+        - [18. top_k=50](https://github.com/Reider85/OriaHS/wiki/6.7.2.18-top-k-50)
+      - [Group 3: filters (scenarios 19–26)](https://github.com/Reider85/OriaHS/wiki/6.7.3-Group-3-filters)
+        - [19. language=ru](https://github.com/Reider85/OriaHS/wiki/6.7.3.19-language-ru)
+        - [20. language=en](https://github.com/Reider85/OriaHS/wiki/6.7.3.20-language-en)
+        - [21. tags_any=[guide]](https://github.com/Reider85/OriaHS/wiki/6.7.3.21-tags-any-guide)
+        - [22. tags_any=[news, tech]](https://github.com/Reider85/OriaHS/wiki/6.7.3.22-tags-any-news-tech)
+        - [23. attributes.category=AI](https://github.com/Reider85/OriaHS/wiki/6.7.3.23-attributes-category-AI)
+        - [24. created_after](https://github.com/Reider85/OriaHS/wiki/6.7.3.24-created-after)
+        - [25. комбинированный фильтр](https://github.com/Reider85/OriaHS/wiki/6.7.3.25-kombinirovannyy-filtr)
+        - [26. фильтр без совпадений](https://github.com/Reider85/OriaHS/wiki/6.7.3.26-filtr-bez-sovpadeniy)
+      - [Group 4: rerank (scenarios 27–33)](https://github.com/Reider85/OriaHS/wiki/6.7.4-Group-4-rerank)
+        - [27. rerank + explain](https://github.com/Reider85/OriaHS/wiki/6.7.4.27-rerank-explain)
+        - [28. rerank + weighted + explain](https://github.com/Reider85/OriaHS/wiki/6.7.4.28-rerank-weighted-explain)
+        - [29. rerank + top_k=5 + explain](https://github.com/Reider85/OriaHS/wiki/6.7.4.29-rerank-top-k-5-explain)
+        - [30. rerank + timeout_ms=50](https://github.com/Reider85/OriaHS/wiki/6.7.4.30-rerank-timeout-ms-50)
+        - [31. rerank + timeout_ms=2000](https://github.com/Reider85/OriaHS/wiki/6.7.4.31-rerank-timeout-ms-2000)
+        - [32. rerank + weighted alpha=0.8](https://github.com/Reider85/OriaHS/wiki/6.7.4.32-rerank-weighted-alpha-0-8)
+        - [33. rerank + user_id (A/B)](https://github.com/Reider85/OriaHS/wiki/6.7.4.33-rerank-user-id-A-B)
+      - [Group 5: facets (scenarios 34–38)](https://github.com/Reider85/OriaHS/wiki/6.7.5-Group-5-facets)
+        - [34. facets=[tags]](https://github.com/Reider85/OriaHS/wiki/6.7.5.34-facets-tags)
+        - [35. facets=[attributes.category]](https://github.com/Reider85/OriaHS/wiki/6.7.5.35-facets-attributes-category)
+        - [36. facets=[tags, attributes.category]](https://github.com/Reider85/OriaHS/wiki/6.7.5.36-facets-tags-attributes-category)
+        - [37. facet_top_n=3](https://github.com/Reider85/OriaHS/wiki/6.7.5.37-facet-top-n-3)
+        - [38. facets + фильтр](https://github.com/Reider85/OriaHS/wiki/6.7.5.38-facets-filtr)
+      - [Group 6: personalization (scenarios 39–44)](https://github.com/Reider85/OriaHS/wiki/6.7.6-Group-6-personalization)
+        - [39. personalize, холодный старт](https://github.com/Reider85/OriaHS/wiki/6.7.6.39-personalize-kholodnyy-start)
+        - [40. personalize, после кликов](https://github.com/Reider85/OriaHS/wiki/6.7.6.40-personalize-posle-klikov)
+        - [41. context.device=mobile](https://github.com/Reider85/OriaHS/wiki/6.7.6.41-context-device-mobile)
+        - [42. context.time_of_day=evening](https://github.com/Reider85/OriaHS/wiki/6.7.6.42-context-time-of-day-evening)
+        - [43. context.session_id](https://github.com/Reider85/OriaHS/wiki/6.7.6.43-context-session-id)
+        - [44. personalize + context + diversify](https://github.com/Reider85/OriaHS/wiki/6.7.6.44-personalize-context-diversify)
+      - [Group 7: diversify (scenarios 45–48)](https://github.com/Reider85/OriaHS/wiki/6.7.7-Group-7-diversify)
+        - [45. diversify lambda по умолчанию](https://github.com/Reider85/OriaHS/wiki/6.7.7.45-diversify-lambda-po-umolchaniyu)
+        - [46. diversify lambda=0.2](https://github.com/Reider85/OriaHS/wiki/6.7.7.46-diversify-lambda-0-2)
+        - [47. diversify lambda=0.9](https://github.com/Reider85/OriaHS/wiki/6.7.7.47-diversify-lambda-0-9)
+        - [48. diversify + rerank + explain](https://github.com/Reider85/OriaHS/wiki/6.7.7.48-diversify-rerank-explain)
+      - [Group 8: ab (scenario 49)](https://github.com/Reider85/OriaHS/wiki/6.7.8-Group-8-ab)
+        - [49. experiment_id A/B](https://github.com/Reider85/OriaHS/wiki/6.7.8.49-experiment-id-A-B)
+      - [Group 9: combo (scenario 50)](https://github.com/Reider85/OriaHS/wiki/6.7.9-Group-9-combo)
+        - [50. всё сразу](https://github.com/Reider85/OriaHS/wiki/6.7.9.50-vsyo-srazu)
+  - [7. Search features in detail](https://github.com/Reider85/OriaHS/wiki/7-Search-features-in-detail)
+    - [7.1 Lexical channel](https://github.com/Reider85/OriaHS/wiki/7.1-Lexical-channel)
+    - [7.2 Vector channel](https://github.com/Reider85/OriaHS/wiki/7.2-Vector-channel)
+    - [7.3 Fusion strategies](https://github.com/Reider85/OriaHS/wiki/7.3-Fusion-strategies)
+    - [7.4 Reranking and circuit breaker](https://github.com/Reider85/OriaHS/wiki/7.4-Reranking-and-circuit-breaker)
+    - [7.5 Speculative reranking](https://github.com/Reider85/OriaHS/wiki/7.5-Speculative-reranking)
+    - [7.6 Filters and push-down](https://github.com/Reider85/OriaHS/wiki/7.6-Filters-and-push-down)
+    - [7.7 Facets](https://github.com/Reider85/OriaHS/wiki/7.7-Facets)
+    - [7.8 Adaptive K](https://github.com/Reider85/OriaHS/wiki/7.8-Adaptive-K)
+    - [7.9 Deadlines, partial results, and degraded mode](https://github.com/Reider85/OriaHS/wiki/7.9-Deadlines-partial-results-and-degraded-mode)
+    - [7.10 Search event logging](https://github.com/Reider85/OriaHS/wiki/7.10-Search-event-logging)
+  - [8. Personalization, experiments, and diversification](https://github.com/Reider85/OriaHS/wiki/8-Personalization-experiments-and-diversification)
+    - [8.1 Personalization](https://github.com/Reider85/OriaHS/wiki/8.1-Personalization)
+    - [8.2 A/B testing](https://github.com/Reider85/OriaHS/wiki/8.2-A-B-testing)
+    - [8.3 Shadow traffic](https://github.com/Reider85/OriaHS/wiki/8.3-Shadow-traffic)
+    - [8.4 MMR diversification](https://github.com/Reider85/OriaHS/wiki/8.4-MMR-diversification)
+  - [9. Data quality: offline evaluation](https://github.com/Reider85/OriaHS/wiki/9-Data-quality-offline-evaluation)
+    - [9.1 Workflow](https://github.com/Reider85/OriaHS/wiki/9.1-Workflow)
+    - [9.2 Reproducibility notes](https://github.com/Reider85/OriaHS/wiki/9.2-Reproducibility-notes)
+  - [10. Embedding-model migrations](https://github.com/Reider85/OriaHS/wiki/10-Embedding-model-migrations)
+    - [10.1 Lifecycle](https://github.com/Reider85/OriaHS/wiki/10.1-Lifecycle)
+    - [10.2 Commands](https://github.com/Reider85/OriaHS/wiki/10.2-Commands)
+    - [10.3 Migration settings overview](https://github.com/Reider85/OriaHS/wiki/10.3-Migration-settings-overview)
+  - [11. Operations and observability](https://github.com/Reider85/OriaHS/wiki/11-Operations-and-observability)
+    - [11.1 Health endpoints](https://github.com/Reider85/OriaHS/wiki/11.1-Health-endpoints)
+    - [11.2 Metrics and dashboards](https://github.com/Reider85/OriaHS/wiki/11.2-Metrics-and-dashboards)
+    - [11.3 Tracing and logs](https://github.com/Reider85/OriaHS/wiki/11.3-Tracing-and-logs)
+    - [11.4 Background workers](https://github.com/Reider85/OriaHS/wiki/11.4-Background-workers)
+    - [11.5 Chaos engineering](https://github.com/Reider85/OriaHS/wiki/11.5-Chaos-engineering)
+    - [11.6 Search-event lifecycle](https://github.com/Reider85/OriaHS/wiki/11.6-Search-event-lifecycle)
+  - [12. Deployment recipes](https://github.com/Reider85/OriaHS/wiki/12-Deployment-recipes)
+    - [12.1 Development stack (default)](https://github.com/Reider85/OriaHS/wiki/12.1-Development-stack-default)
+    - [12.2 Full GPU-enabled stack](https://github.com/Reider85/OriaHS/wiki/12.2-Full-GPU-enabled-stack)
+    - [12.3 Lexical-only emergency mode](https://github.com/Reider85/OriaHS/wiki/12.3-Lexical-only-emergency-mode)
+    - [12.4 Rerank kill switch](https://github.com/Reider85/OriaHS/wiki/12.4-Rerank-kill-switch)
+    - [12.5 Quality experiment stack](https://github.com/Reider85/OriaHS/wiki/12.5-Quality-experiment-stack)
+    - [12.6 Hermetic / no-download mode](https://github.com/Reider85/OriaHS/wiki/12.6-Hermetic-no-download-mode)
+    - [12.7 Observability-focused profile](https://github.com/Reider85/OriaHS/wiki/12.7-Observability-focused-profile)
+  - [13. Troubleshooting and failure modes](https://github.com/Reider85/OriaHS/wiki/13-Troubleshooting-and-failure-modes)
+  - [14. Development, testing, and project layout](https://github.com/Reider85/OriaHS/wiki/14-Development-testing-and-project-layout)
+    - [14.1 Commands](https://github.com/Reider85/OriaHS/wiki/14.1-Commands)
+    - [14.2 Test categories](https://github.com/Reider85/OriaHS/wiki/14.2-Test-categories)
+    - [14.3 Project layout](https://github.com/Reider85/OriaHS/wiki/14.3-Project-layout)
+    - [14.4 Conventions](https://github.com/Reider85/OriaHS/wiki/14.4-Conventions)
+  - [15. Known boundaries and current limitations](https://github.com/Reider85/OriaHS/wiki/15-Known-boundaries-and-current-limitations)
+  - [16. Related documentation](https://github.com/Reider85/OriaHS/wiki/16-Related-documentation)

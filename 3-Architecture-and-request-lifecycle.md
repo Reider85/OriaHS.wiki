@@ -1,6 +1,6 @@
 # 3. Architecture and request lifecycle
 
-Parent: [[Home|OriaHS: Complete Guide]]
+Parent: [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
 
 ```mermaid
 flowchart LR
@@ -23,5 +23,5 @@ flowchart LR
 
 ## Pages
 
-- [[3.1-Write-path-indexing-and-synchronization|3.1 Write path: indexing and synchronization]]
-- [[3.2-Read-path-search|3.2 Read path: search]]
+- [3.1 Write path: indexing and synchronization](https://github.com/Reider85/OriaHS/wiki/3.1-Write-path-indexing-and-synchronization)
+- [3.2 Read path: search](https://github.com/Reider85/OriaHS/wiki/3.2-Read-path-search)

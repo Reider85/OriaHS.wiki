@@ -1,6 +1,6 @@
 # 13. Troubleshooting and failure modes
 
-Parent: [[Home|OriaHS: Complete Guide]]
+Parent: [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
 
 | Symptom | Likely cause | What to check / do |
 |---|---|---|

@@ -1,6 +1,6 @@
 # 16. Related documentation
 
-Parent: [[Home|OriaHS: Complete Guide]]
+Parent: [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
 
 | Document | Purpose |
 |---|---|

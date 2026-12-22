@@ -1,6 +1,6 @@
 # 15. Known boundaries and current limitations
 
-Parent: [[Home|OriaHS: Complete Guide]]
+Parent: [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
 
 The following points are important when planning a production integration:
 

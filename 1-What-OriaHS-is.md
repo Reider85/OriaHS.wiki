@@ -1,6 +1,6 @@
 # 1. What OriaHS is
 
-Parent: [[Home|OriaHS: Complete Guide]]
+Parent: [OriaHS: Complete Guide](https://github.com/Reider85/OriaHS/wiki/Home)
 
 **OriaHS** is an asynchronous hybrid-search backend written in Python. It combines:
 
@@ -28,4 +28,4 @@ PostgreSQL is the source of truth for documents. Qdrant is a derived index, sync
 
 ## Pages
 
-- [[1.1-Core-guarantees-and-boundaries|1.1 Core guarantees and boundaries]]
+- [1.1 Core guarantees and boundaries](https://github.com/Reider85/OriaHS/wiki/1.1-Core-guarantees-and-boundaries)

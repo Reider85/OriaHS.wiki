@@ -25,20 +25,20 @@
 
 ## Table of contents
 
-1. [[1-What-OriaHS-is|What OriaHS is]]
-2. [[2-Ways-to-use-OriaHS|Ways to use OriaHS]]
-3. [[3-Architecture-and-request-lifecycle|Architecture and request lifecycle]]
-4. [[4-Quick-start|Quick start]]
-5. [[5-Configuration-model|Configuration model]]
-6. [[6-Using-the-API-complete-scenario-guide|Using the API: complete scenario guide]]
-   - [[6.7-50-demo-scenarios-with-Python-examples|50 demo scenarios with Python examples]]
-7. [[7-Search-features-in-detail|Search features in detail]]
-8. [[8-Personalization-experiments-and-diversification|Personalization, experiments, and diversification]]
-9. [[9-Data-quality-offline-evaluation|Data quality: offline evaluation]]
-10. [[10-Embedding-model-migrations|Embedding-model migrations]]
-11. [[11-Operations-and-observability|Operations and observability]]
-12. [[12-Deployment-recipes|Deployment recipes]]
-13. [[13-Troubleshooting-and-failure-modes|Troubleshooting and failure modes]]
-14. [[14-Development-testing-and-project-layout|Development, testing, and project layout]]
-15. [[15-Known-boundaries-and-current-limitations|Known boundaries and current limitations]]
-16. [[16-Related-documentation|Related documentation]]
+1. [What OriaHS is](https://github.com/Reider85/OriaHS/wiki/1-What-OriaHS-is)
+2. [Ways to use OriaHS](https://github.com/Reider85/OriaHS/wiki/2-Ways-to-use-OriaHS)
+3. [Architecture and request lifecycle](https://github.com/Reider85/OriaHS/wiki/3-Architecture-and-request-lifecycle)
+4. [Quick start](https://github.com/Reider85/OriaHS/wiki/4-Quick-start)
+5. [Configuration model](https://github.com/Reider85/OriaHS/wiki/5-Configuration-model)
+6. [Using the API: complete scenario guide](https://github.com/Reider85/OriaHS/wiki/6-Using-the-API-complete-scenario-guide)
+   - [50 demo scenarios with Python examples](https://github.com/Reider85/OriaHS/wiki/6.7-50-demo-scenarios-with-Python-examples)
+7. [Search features in detail](https://github.com/Reider85/OriaHS/wiki/7-Search-features-in-detail)
+8. [Personalization, experiments, and diversification](https://github.com/Reider85/OriaHS/wiki/8-Personalization-experiments-and-diversification)
+9. [Data quality: offline evaluation](https://github.com/Reider85/OriaHS/wiki/9-Data-quality-offline-evaluation)
+10. [Embedding-model migrations](https://github.com/Reider85/OriaHS/wiki/10-Embedding-model-migrations)
+11. [Operations and observability](https://github.com/Reider85/OriaHS/wiki/11-Operations-and-observability)
+12. [Deployment recipes](https://github.com/Reider85/OriaHS/wiki/12-Deployment-recipes)
+13. [Troubleshooting and failure modes](https://github.com/Reider85/OriaHS/wiki/13-Troubleshooting-and-failure-modes)
+14. [Development, testing, and project layout](https://github.com/Reider85/OriaHS/wiki/14-Development-testing-and-project-layout)
+15. [Known boundaries and current limitations](https://github.com/Reider85/OriaHS/wiki/15-Known-boundaries-and-current-limitations)
+16. [Related documentation](https://github.com/Reider85/OriaHS/wiki/16-Related-documentation)
